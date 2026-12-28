@@ -1,4 +1,27 @@
 <%- include('partials/header') %>
-<h1 class="h3">Welcome, <%= user.name %></h1>
-<p class="text-muted">Choose an operation from the menu</p>
+
+<h1 class="h3 mb-3">Welcome, <%= user.name %></h1>
+
+<% if (user.role === 'student') { %>
+
+    <div class="list-group">
+
+        <a class="list-group-item list-group-item-action"
+           href="/student/profile">
+            Profile & CV
+        </a>
+
+        <a class="list-group-item list-group-item-action"
+           href="/student/matches">
+            Matching Results
+        </a>
+
+    </div>
+
+<% } else { %>
+
+    <p class="text-muted">Choose an operation from the menu.</p>
+
+<% } %>
+
 <%- include('partials/footer') %>
