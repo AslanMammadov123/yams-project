@@ -3,8 +3,11 @@ import lookupController from '../controllers/lookupController.js';
 import * as evaluation from '../controllers/evaluationController.js';
 import { Department, Sector } from '../models/lookupModel.js';
 import { nameRules, scoreRules } from '../middleware/validators.js';
+import matchingRoutes from './matchingRoutes.js';
 
 const router = express.Router();
+
+router.use('/matching', matchingRoutes);
 
 router.get('/', (req, res) => res.render('admin/dashboard', { title: 'Administration' }));
 

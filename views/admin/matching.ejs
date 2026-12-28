@@ -1,0 +1,271 @@
+<%- include('../partials/header', { title: 'Interview Matching' }) %>
+
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+
+    <h1 class="h3 mb-0">Interview Matching</h1>
+
+    <% if (!approved && companies.length) { %>
+
+        <% if (total === 0) { %>
+
+            <form method="POST" action="<%= base %>/generate">
+                <button class="btn btn-primary">
+                    Generate suggestions
+                </button>
+            </form>
+
+        <% } else { %>
+
+            <form method="POST" action="<%= base %>/approve">
+                <button class="btn btn-success">
+                    Approve all matches
+                </button>
+            </form>
+
+        <% } %>
+
+    <% } %>
+
+</div>
+
+
+<% if (error) { %>
+
+    <div class="alert alert-danger" role="alert">
+        <%= error %>
+    </div>
+
+<% } %>
+
+
+<% if (approved) { %>
+
+    <div class="alert alert-success">
+        All matches are approved. The interview list is final.
+    </div>
+
+<% } else if (!companies.length) { %>
+
+    <p class="text-muted">
+        No companies are registered yet.
+    </p>
+
+<% } else if (total) { %>
+
+    <p class="text-muted">
+        To replace a student, remove them and add another
+        before approving the list.
+    </p>
+
+<% } else { %>
+
+    <p class="text-muted">
+        Only students with an evaluation score can be matched.
+        <a href="/admin/students">Review student scores</a>
+    </p>
+
+<% } %>
+
+
+<% for (const company of companies) { %>
+
+    <section class="card mb-3">
+
+        <div class="card-body">
+
+            <div class="d-flex flex-wrap align-items-center
+                        justify-content-between gap-2 mb-1">
+
+                <h2 class="h5 mb-0">
+                    <%= company.name %>
+                </h2>
+
+                <span class="badge text-bg-light border">
+                    <%= company.matches.length %> /
+                    <%= company.quota %> slots filled
+                </span>
+
+            </div>
+
+            <p class="small text-muted mb-0">
+                <%= company.interview_language || 'Language missing' %>
+                ·
+                <%= company.min_cgpa == null
+                    ? 'No minimum CGPA'
+                    : 'Minimum CGPA ' + company.min_cgpa %>
+            </p>
+
+            <p class="small mt-2 mb-0">
+
+                <strong>Preferred departments:</strong>
+                <%= company.departments || 'No preference' %>
+
+                <br>
+
+                <strong>Preferred sectors:</strong>
+                <%= company.sectors || 'None selected' %>
+
+            </p>
+
+
+            <% if (company.matches.length) { %>
+
+                <div class="table-responsive mt-3">
+
+                    <table class="table table-striped align-middle mb-0">
+
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Department</th>
+                                <th>Preferred sectors</th>
+                                <th>Score</th>
+
+                                <% if (!approved) { %>
+                                    <th class="text-end">Action</th>
+                                <% } %>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <% for (const match of company.matches) { %>
+
+                                <tr>
+
+                                    <td>
+                                        <%= match.name %>
+                                        <%= match.surname %>
+
+                                        <span class="small text-muted">
+                                            <%= match.student_no %>
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <%= match.department %>
+                                    </td>
+
+                                    <td>
+                                        <%= match.sectors || 'None selected' %>
+                                    </td>
+
+                                    <td>
+                                        <%= match.evaluation_score ?? '-' %>
+                                    </td>
+
+                                    <% if (!approved) { %>
+
+                                        <td class="text-end">
+
+                                            <form method="POST"
+                                                  action="<%= base %>/remove">
+
+                                                <input type="hidden"
+                                                       name="match_id"
+                                                       value="<%= match.id %>">
+
+                                                <button class="btn btn-sm btn-outline-danger">
+                                                    Remove
+                                                </button>
+
+                                            </form>
+
+                                        </td>
+
+                                    <% } %>
+
+                                </tr>
+
+                            <% } %>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            <% } %>
+
+
+            <% if (!approved && company.matches.length < company.quota) {
+
+                const available = company.candidates.filter(student =>
+                    !company.matches.some(match =>
+                        match.student_id === student.student_id
+                    )
+                );
+
+                if (available.length) { %>
+
+                    <form method="POST"
+                          action="<%= base %>/add"
+                          class="row g-2 mt-2">
+
+                        <input type="hidden"
+                               name="company_id"
+                               value="<%= company.id %>">
+
+                        <div class="col-sm-8 col-lg-6">
+
+                            <select name="student_id"
+                                    class="form-select"
+                                    required
+                                    aria-label="Eligible students for <%= company.name %>">
+
+                                <option value="">
+                                    Choose an eligible student
+                                </option>
+
+                                <% for (const student of available) {
+
+                                    const selected =
+                                        old.company_id === String(company.id)
+                                        && old.student_id === String(student.student_id);
+
+                                %>
+
+                                    <option value="<%= student.student_id %>"
+                                            <%= selected ? 'selected' : '' %>>
+
+                                        <%= student.name %>
+                                        <%= student.surname %> ·
+                                        <%= student.department %> ·
+                                        <%= student.sectors %> ·
+                                        <%= student.evaluation_score %>
+
+                                    </option>
+
+                                <% } %>
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-auto">
+
+                            <button class="btn btn-primary">
+                                Add student
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                <% } else { %>
+
+                    <p class="text-muted mt-3 mb-0">
+                        No more eligible students.
+                    </p>
+
+                <% } %>
+
+            <% } %>
+
+        </div>
+
+    </section>
+
+<% } %>
+
+<%- include('../partials/footer') %>
