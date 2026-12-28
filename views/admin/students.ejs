@@ -1,0 +1,25 @@
+<%- include('../partials/header') %>
+<h1 class="h3 mb-3">Student Evaluation</h1>
+<table class="table table-striped bg-white">
+  <thead>
+    <tr><th>Number</th><th>Name - Surname</th><th>Department</th><th>CGPA</th><th>Score</th><th></th></tr>
+  </thead>
+  <tbody>
+    <% if (students.length === 0) { %>
+      <tr><td colspan="6" class="text-muted">No students yet.</td></tr>
+    <% } %>
+    <% students.forEach(s => { %>
+      <tr>
+        <td><%= s.student_no %></td>
+        <td><%= s.name %> <%= s.surname %></td>
+        <td><%= s.department %></td>
+        <td><%= s.cgpa ?? '-' %></td>
+        <td><%= s.evaluation_score ?? '-' %></td>
+        <td class="text-end">
+          <a class="btn btn-sm btn-outline-primary" href="/admin/students/<%= s.id %>">Evaluate</a>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+<%- include('../partials/footer') %>

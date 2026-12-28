@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | YAMS</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand navbar-dark bg-primary mb-4">
+  <div class="container">
+    <a class="navbar-brand" href="/">YAMS</a>
+    <% if (user) { %>
+      <ul class="navbar-nav me-auto">
+        <% if (user.role === 'admin') { %>
+          <li class="nav-item"><a class="nav-link" href="/admin/departments">Departments</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/sectors">Sectors</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/students">Students</a></li>
+          <%# 3. person: companies, 4. person: match, 2. person: reports links %>
+        <% } else if (user.role === 'student') { %>
+          <%# 2. person: profile, CV, result links %>
+        <% } else { %>
+          <%# 3. person: profile, choices, students links %>
+        <% } %>
+      </ul>
+      <span class="navbar-text me-3"><%= user.name %></span>
+      <form method="POST" action="/logout">
+        <button class="btn btn-sm btn-outline-light">Exit</button>
+      </form>
+    <% } %>
+  </div>
+</nav>
+<main class="container">
+  <% if (flash) { %>
+    <div class="alert alert-<%= flash.type %>"><%= flash.text %></div>
+  <% } %>

@@ -1,0 +1,22 @@
+<%- include('../partials/header') %>
+<h1 class="h3 mb-3"><%= student.name %> <%= student.surname %></h1>
+<ul class="list-unstyled">
+  <li>Student number: <%= student.student_no %></li>
+  <li>E-mail: <%= student.email %></li>
+  <li>Department: <%= student.department %></li>
+  <li>CGPA: <%= student.cgpa ?? '-' %></li>
+  <li>Interview Language: <%= student.interview_language ?? '-' %></li>
+  <li>CV: <%= student.cv_path ? 'Loaded' : 'Couldn't loaded' %></li>
+  <%# x %>
+</ul>
+// x: second person will add a link for admin header
+
+<form method="POST" action="/admin/students/<%= student.id %>" style="max-width: 300px" novalidate>
+  <label class="form-label" for="score">Evaluation score (0-100)</label>
+  <input type="number" id="score" name="score" min="0" max="100" value="<%= old.score %>"
+         class="form-control <%= errors.score ? 'is-invalid' : '' %>">
+  <div class="invalid-feedback"><%= errors.score %></div>
+  <button class="btn btn-primary mt-3">Save</button>
+  <a class="btn btn-secondary mt-3" href="/admin/students">Back</a>
+</form>
+<%- include('../partials/footer') %>
