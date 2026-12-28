@@ -1,0 +1,17 @@
+<%- include('_start', {title:'Matching results',section:'student'}) %>
+<h1>Matching results</h1>
+<p>Only matches confirmed by the administrator are shown.</p>
+<% if (!matches.length) { %>
+  <div class="panel"><h2>No approved matches available</h2><p>Check again after the administrator finalizes matching.</p></div>
+<% } else { %>
+  <div class="columns profile-grid">
+    <% matches.forEach(company => { %>
+      <article class="panel">
+        <h2><%= company.name %></h2>
+        <p><strong>Interview language:</strong> <%= company.interview_language || 'Not specified' %></p>
+        <p><%= company.description || 'No company description provided.' %></p>
+      </article>
+    <% }) %>
+  </div>
+<% } %>
+<%- include('_end') %>

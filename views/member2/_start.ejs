@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | YAMS</title>
+  <link rel="stylesheet" href="/member2.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="shell nav">
+    <strong><a href="/" style="color:inherit;text-decoration:none">YAMS</a></strong>
+    <nav aria-label="Main navigation">
+      <% if (section === 'student') { %>
+        <a href="/student/profile">Profile &amp; CV</a>
+        <a href="/student/matches">Matching results</a>
+      <% } else if (section === 'admin') { %>
+        <a href="/admin/reports">Reports</a>
+      <% } else { %>
+        <a href="<%= loginPath %>">Log in</a>
+      <% } %>
+    </nav>
+  </div>
+</header>
+<main class="shell">

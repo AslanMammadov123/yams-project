@@ -1,0 +1,35 @@
+<%- include('_start', {title:'Student registration', section:'public', loginPath}) %>
+<section class="panel narrow">
+  <h1>Student registration</h1>
+  <p>Create your YAMS account using your Bilkent email.</p>
+  <%- include('_errors', {errors}) %>
+  <form method="post" action="/student/register">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label for="studentNo">Bilkent student ID</label>
+    <input id="studentNo" name="studentNo" value="<%= form.studentNo || '' %>" pattern="[0-9]{8}" maxlength="8" inputmode="numeric" required>
+    <div class="columns">
+      <div>
+        <label for="firstName">First name</label>
+        <input id="firstName" name="firstName" maxlength="60" value="<%= form.firstName || '' %>" required>
+      </div>
+      <div>
+        <label for="lastName">Surname</label>
+        <input id="lastName" name="lastName" maxlength="60" value="<%= form.lastName || '' %>" required>
+      </div>
+    </div>
+    <label for="email">Bilkent email address</label>
+    <input type="email" id="email" name="email" maxlength="120" value="<%= form.email || '' %>" placeholder="student@ug.bilkent.edu.tr" required>
+    <label for="departmentId">Department</label>
+    <select id="departmentId" name="departmentId" required>
+      <option value="">Select a department</option>
+      <% departments.forEach(d => { %>
+        <option value="<%= d.id %>" <%= String(form.departmentId) === String(d.id) ? 'selected' : '' %>><%= d.name %></option>
+      <% }) %>
+    </select>
+    <label for="password">Password (at least 8 characters)</label>
+    <input type="password" id="password" name="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+    <button type="submit">Register</button>
+    <p>Already registered? <a href="<%= loginPath %>">Log in</a>.</p>
+  </form>
+</section>
+<%- include('_end') %>

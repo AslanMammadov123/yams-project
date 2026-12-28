@@ -1,0 +1,52 @@
+<%- include('_start', {title:'Student profile',section:'student'}) %>
+<h1>Student profile</h1>
+<p><%= student.name %> <%= student.surname %> · <%= student.student_no %> · <%= student.department_name %></p>
+<%- include('_errors',{errors}) %>
+<% if (message) { %><p class="alert success" role="status"><%= message %></p><% } %>
+<div class="columns profile-grid">
+  <section class="panel">
+    <h2>Interview preferences</h2>
+    <form method="post" action="/student/profile">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <label for="cgpa">CGPA (0–4)</label>
+      <input type="number" id="cgpa" name="cgpa" min="0" max="4" step="0.01" value="<%= form.cgpa %>" required>
+      <label for="language">Interview language</label>
+      <select id="language" name="language" required>
+        <option value="">Select language</option>
+        <% languages.forEach(language => { %>
+          <option value="<%= language %>" <%= form.language === language ? 'selected' : '' %>><%= language %></option>
+        <% }) %>
+      </select>
+      <fieldset>
+        <legend>Preferred sectors (maximum 5)</legend>
+        <% if (!sectors.length) { %><p>No sectors available yet.</p><% } %>
+        <% sectors.forEach(s => { %>
+          <label class="check"><input type="checkbox" name="sectorIds" value="<%= s.id %>" <%= form.sectorIds.includes(String(s.id)) ? 'checked' : '' %>> <%= s.name %></label>
+        <% }) %>
+      </fieldset>
+      <button type="submit">Save profile</button>
+      <p class="muted">Your preferences are used by the matching algorithm.</p>
+    </form>
+  </section>
+  <section class="panel">
+    <h2>Curriculum vitae</h2>
+    <p><%= student.cv_path ? 'A CV is on file.' : 'No CV uploaded yet.' %></p>
+    <% if (deadlineText) { %>
+    <p>Application deadline: <%= new Date(deadlineText).toLocaleString('en-GB', { timeZone: 'Europe/Istanbul', dateStyle:'medium', timeStyle:'short' }) %> (Türkiye time)</p>
+    <% } else { %>
+    <p>Application deadline is not configured.</p>
+    <% } %>
+    <% if (canUpload) { %>
+      <form method="post" action="/student/cv" enctype="multipart/form-data">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <label for="cv">PDF file (maximum 5 MB)</label>
+        <input type="file" id="cv" name="cv" accept=".pdf,application/pdf" required>
+        <button type="submit"><%= student.cv_path ? 'Replace CV' : 'Upload CV' %></button>
+      </form>
+    <% } else { %>
+      <p class="alert">CV uploads are closed. Your existing CV cannot be changed.</p>
+    <% } %>
+    <p class="muted">CVs are stored privately and accessible to authorized matched companies.</p>
+  </section>
+</div>
+<%- include('_end') %>
