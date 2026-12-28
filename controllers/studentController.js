@@ -2,7 +2,7 @@ import bcrypt from "bcrypt";
 import { validationResult } from "express-validator";
 import { readFile, unlink } from "node:fs/promises";
 import path from "node:path";
-import * as Student from "../models/studentModel.js";
+import * as Student from "../models/member2StudentModel.js";
 import { getSectorIds, hasPdfHeader, LANGUAGES } from "../middleware/member2Rules.js";
 import { uploadDir, cvDeadline } from "../middleware/member2Upload.js";
 

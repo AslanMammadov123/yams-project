@@ -9,6 +9,8 @@ import MySQLSessionStore from "express-mysql-session";
 import pool from './config/db.js';
 import authRoutes from './routes/authRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
+import studentRoutes from './routes/studentRoutes.js';
+import reportRoutes from './routes/reportRoutes.js';
 import { requireLogin, requireRole } from './middleware/auth.js';
 
 const MySQLStore = MySQLSessionStore(session);
@@ -42,6 +44,8 @@ app.use((req, res, next) => {
 });
 
 app.use('/', authRoutes);
+app.use('/student', studentRoutes);
+app.use('/admin/reports', reportRoutes);
 app.use('/admin', requireRole('admin'), adminRoutes);
 
 

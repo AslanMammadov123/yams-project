@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,9 +16,11 @@
           <li class="nav-item"><a class="nav-link" href="/admin/departments">Departments</a></li>
           <li class="nav-item"><a class="nav-link" href="/admin/sectors">Sectors</a></li>
           <li class="nav-item"><a class="nav-link" href="/admin/students">Students</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/reports">Reports</a></li>
           <%# 3. person: companies, 4. person: match, 2. person: reports links %>
         <% } else if (user.role === 'student') { %>
-          <%# 2. person: profile, CV, result links %>
+          <li class="nav-item"><a class="nav-link" href="/student/profile">Profile &amp; CV</a></li>
+          <li class="nav-item"><a class="nav-link" href="/student/matches">Matching Results</a></li>
         <% } else { %>
           <%# 3. person: profile, choices, students links %>
         <% } %>
@@ -27,6 +29,8 @@
       <form method="POST" action="/logout">
         <button class="btn btn-sm btn-outline-light">Exit</button>
       </form>
+    <% } else { %>
+      <a class="btn btn-outline-light" href="/student/register">Student Registration</a>
     <% } %>
   </div>
 </nav>
