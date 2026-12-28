@@ -1,0 +1,42 @@
+<%- include('_start', {title:'Administrator reports',section:'admin'}) %>
+<h1>Administrator reports</h1>
+<p>Matching and quota statistics are based on confirmed interviews.</p>
+<div class="stats">
+  <div class="panel metric"><span>Total students</span><strong><%= totals.total_students %></strong></div>
+  <div class="panel metric"><span>Total companies</span><strong><%= totals.total_companies %></strong></div>
+  <div class="panel metric"><span>Matched students</span><strong><%= totals.matched_students %></strong></div>
+  <div class="panel metric"><span>Confirmed interviews</span><strong><%= totals.confirmed_interviews %></strong></div>
+  <div class="panel metric"><span>Remaining quotas</span><strong><%= totals.remaining_quota %></strong></div>
+</div>
+<section class="panel">
+  <h2>Company interview quotas</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Company</th><th>Quota</th><th>Used</th><th>Remaining</th></tr></thead>
+    <tbody>
+      <% quotas.forEach(c => { %><tr><td><%= c.name %></td><td><%= c.quota %></td><td><%= c.used_quota %></td><td><%= c.remaining_quota %></td></tr><% }) %>
+      <% if (!quotas.length) { %><tr><td colspan="4">No companies found.</td></tr><% } %>
+    </tbody>
+  </table></div>
+</section>
+<div class="columns profile-grid">
+  <section class="panel">
+    <h2>Department statistics</h2>
+    <div class="table-scroll"><table><thead><tr><th>Department</th><th>Students</th><th>Matched</th></tr></thead>
+      <tbody>
+        <% departments.forEach(d => { %><tr><td><%= d.name %></td><td><%= d.students %></td><td><%= d.matched_students %></td></tr><% }) %>
+        <% if (!departments.length) { %><tr><td colspan="3">No departments found.</td></tr><% } %>
+      </tbody>
+    </table></div>
+  </section>
+  <section class="panel">
+    <h2>Sector statistics</h2>
+    <p class="muted">Counts of students and companies selecting each sector. A person may select several sectors.</p>
+    <div class="table-scroll"><table><thead><tr><th>Sector</th><th>Students</th><th>Companies</th></tr></thead>
+      <tbody>
+        <% sectors.forEach(s => { %><tr><td><%= s.name %></td><td><%= s.students %></td><td><%= s.companies %></td></tr><% }) %>
+        <% if (!sectors.length) { %><tr><td colspan="3">No sectors found.</td></tr><% } %>
+      </tbody>
+    </table></div>
+  </section>
+</div>
+<%- include('_end') %>
