@@ -1,0 +1,34 @@
+<%- include('../partials/header') %>
+<h1 class="h3 mb-3">Assigned Students</h1>
+<p class="text-muted">Only matches approved by the administrator are shown.</p>
+<div class="table-responsive">
+  <table class="table table-striped bg-white align-middle">
+    <thead>
+      <tr><th>Number</th><th>Name - Surname</th><th>E-mail</th><th>Department</th><th>CGPA</th><th>Language</th><th>Sectors</th><th>CV</th></tr>
+    </thead>
+    <tbody>
+      <% if (!students.length) { %>
+        <tr><td colspan="8" class="text-muted">No assigned students yet.</td></tr>
+      <% } %>
+      <% students.forEach(s => { %>
+        <tr>
+          <td><%= s.student_no %></td>
+          <td><%= s.name %> <%= s.surname %></td>
+          <td><%= s.email %></td>
+          <td><%= s.department %></td>
+          <td><%= s.cgpa ?? '-' %></td>
+          <td><%= s.interview_language ?? '-' %></td>
+          <td><%= s.sectors ?? '-' %></td>
+          <td>
+            <% if (s.cv_path) { %>
+              <a class="btn btn-sm btn-outline-primary" href="/company/students/<%= s.id %>/cv">Download</a>
+            <% } else { %>
+              <span class="text-muted">Not uploaded</span>
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<%- include('../partials/footer') %>

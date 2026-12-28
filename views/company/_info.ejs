@@ -1,0 +1,23 @@
+<div class="mb-3">
+  <label class="form-label" for="name">Company name</label>
+  <input id="name" name="name" maxlength="120" value="<%= form.name %>" required
+         class="form-control <%= errors.name ? 'is-invalid' : '' %>">
+  <div class="invalid-feedback"><%= errors.name %></div>
+</div>
+<div class="mb-3">
+  <label class="form-label" for="language">Interview language</label>
+  <select id="language" name="language" required
+          class="form-select <%= errors.language ? 'is-invalid' : '' %>">
+    <option value="">Select language</option>
+    <% languages.forEach(language => { %>
+      <option value="<%= language %>" <%= form.language === language ? 'selected' : '' %>><%= language %></option>
+    <% }) %>
+  </select>
+  <div class="invalid-feedback"><%= errors.language %></div>
+</div>
+<div class="mb-3">
+  <label class="form-label" for="description">Company description</label>
+  <textarea id="description" name="description" rows="4" maxlength="2000"
+            class="form-control <%= errors.description ? 'is-invalid' : '' %>"><%= form.description %></textarea>
+  <div class="invalid-feedback"><%= errors.description %></div>
+</div>

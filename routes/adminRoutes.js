@@ -4,10 +4,12 @@ import * as evaluation from '../controllers/evaluationController.js';
 import { Department, Sector } from '../models/lookupModel.js';
 import { nameRules, scoreRules } from '../middleware/validators.js';
 import matchingRoutes from './matchingRoutes.js';
+import companyAdminRoutes from './companyAdminRoutes.js';
 
 const router = express.Router();
 
 router.use('/matching', matchingRoutes);
+router.use('/companies', companyAdminRoutes);
 
 router.get('/', (req, res) => res.render('admin/dashboard', { title: 'Administration' }));
 
