@@ -87,10 +87,7 @@ CREATE TABLE `matches` (
   CONSTRAINT `matches_ibfk_1` FOREIGN KEY (`student_id`) REFERENCES `students` (`user_id`) ON DELETE CASCADE,
   CONSTRAINT `matches_ibfk_2` FOREIGN KEY (`company_id`) REFERENCES `companies` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-INSERT INTO `matches` (`id`, `student_id`, `company_id`, `status`) VALUES (5, 2, 1, 'approved');
-INSERT INTO `matches` (`id`, `student_id`, `company_id`, `status`) VALUES (6, 9, 8, 'approved');
-INSERT INTO `matches` (`id`, `student_id`, `company_id`, `status`) VALUES (7, 2, 8, 'approved');
-INSERT INTO `matches` (`id`, `student_id`, `company_id`, `status`) VALUES (8, 3, 8, 'approved');
+
 
 DROP TABLE IF EXISTS `sectors`;
 CREATE TABLE `sectors` (
