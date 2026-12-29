@@ -5,7 +5,7 @@ import path from "path";
 import express from "express";
 import session from "express-session";
 import MySQLSessionStore from "express-mysql-session";
-
+import companyRoutes from './routes/companyRoutes.js';
 import pool from './config/db.js';
 import authRoutes from './routes/authRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
@@ -45,6 +45,7 @@ app.use((req, res, next) => {
 
 app.use('/', authRoutes);
 app.use('/student', studentRoutes);
+app.use('/company', companyRoutes);
 app.use('/admin/reports', reportRoutes);
 app.use('/admin', requireRole('admin'), adminRoutes);
 
