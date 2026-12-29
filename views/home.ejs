@@ -18,9 +18,26 @@
 
     </div>
 
-<% } else { %>
+<% } else if (user.role === 'company') { %>
 
-    <p class="text-muted">Choose an operation from the menu.</p>
+    <div class="list-group">
+
+        <a class="list-group-item list-group-item-action"
+           href="/company/profile">
+            Profile
+        </a>
+
+        <a class="list-group-item list-group-item-action"
+           href="/company/preferences">
+            Preferences
+        </a>
+
+        <a class="list-group-item list-group-item-action"
+           href="/company/students">
+            Assigned Students
+        </a>
+
+    </div>
 
 <% } %>
 
